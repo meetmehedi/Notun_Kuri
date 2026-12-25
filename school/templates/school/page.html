@@ -1,0 +1,335 @@
+{% extends "school/base.html" %}
+{% block title %}{{ page_title }} - নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়{% endblock %}
+
+{% block content %}
+<div class="card-school">
+  <div class="card-hd">
+    <span><i class="bi bi-folder2-open me-2"></i>{{ page_title }}</span>
+    <a href="/" class="btn btn-sm btn-light fw-bold"><i class="bi bi-arrow-left me-1"></i>প্রচ্ছদ</a>
+  </div>
+  <div class="p-3 p-md-4">
+
+    {% if page_key == 'notice' %}
+      <div class="list-group">
+        {% for n in notices %}
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <h6 class="fw-bold mb-0 text-success">{{ n.title }}</h6>
+              <span class="badge bg-success">{{ n.get_category_display }}</span>
+            </div>
+            <small class="text-muted d-block mb-2"><i class="bi bi-calendar3 me-1"></i>{{ n.published_date|date:"d M Y" }}</small>
+            {% if n.body %}<p class="mb-0 small">{{ n.body }}</p>{% endif %}
+          </div>
+        {% empty %}
+          <p class="text-muted mb-0">কোনো নোটিশ পাওয়া যায়নি।</p>
+        {% endfor %}
+      </div>
+
+    {% elif page_key == 'staff' %}
+      <div class="row g-3">
+        {% for s in staff_list %}
+          <div class="col-md-6 col-lg-4">
+            <div class="border rounded p-3 h-100 bg-light">
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width:48px;height:48px;font-size:20px;">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">{{ s.name }}</h6>
+                  <small class="text-success fw-semibold">{{ s.designation }}</small>
+                </div>
+              </div>
+              {% if s.subject %}<div class="small text-muted">বিষয়: {{ s.subject }}</div>{% endif %}
+              {% if s.phone %}<div class="small text-muted"><i class="bi bi-telephone me-1"></i>{{ s.phone }}</div>{% endif %}
+              {% if s.email %}<div class="small text-muted"><i class="bi bi-envelope me-1"></i>{{ s.email }}</div>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% elif page_key == 'admin' %}
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h5 class="fw-bold text-success mb-3">বিদ্যালয় প্রশাসন ও পরিচালনা পর্ষদ</h5>
+          <p>নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়ের সকল প্রশাসনিক ও একাডেমিক কার্যক্রম প্রধান শিক্ষক ও পরিচালনা পর্ষদের তত্ত্বাবধানে পরিচালিত হয়।</p>
+          <div class="list-group mb-3">
+            {% for s in staff_list %}
+              {% if s.role_type == 'head' or s.role_type == 'committee' %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="fw-bold">{{ s.name }}</div>
+                    <small class="text-muted">{{ s.designation }}</small>
+                  </div>
+                  {% if s.phone %}<span class="badge bg-success">{{ s.phone }}</span>{% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="border rounded p-3 bg-light">
+            <h6 class="fw-bold text-success mb-3"><i class="bi bi-shield-lock me-1"></i>প্রশাসনিক পোর্টাল</h6>
+            <div class="d-grid gap-2">
+              <a href="/portal/?as=head" class="btn btn-success fw-bold"><i class="bi bi-person-workspace me-1"></i>প্রধান শিক্ষক পোর্টাল</a>
+              <a href="/portal/?as=teacher" class="btn btn-outline-success fw-bold"><i class="bi bi-easel me-1"></i>শিক্ষক পোর্টাল</a>
+              <a href="/admin/" class="btn btn-outline-dark fw-bold"><i class="bi bi-gear me-1"></i>ড্যাশবোর্ড অ্যাডমিন (/admin/)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    {% elif page_key == 'about' %}
+      <div class="d-grid gap-4">
+        <div id="history">
+          <h5 class="fw-bold text-success">বিদ্যালয়ের ইতিহাস</h5>
+          <p class="mb-0">২০০৬ সালে সস্তার বাজার, মহেশপুর, ঝিনাইদহে স্থানীয় শিক্ষানুরাগী ব্যক্তিবর্গের উদ্যোগে নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয় প্রতিষ্ঠিত হয়। প্রতিষ্ঠালগ্ন থেকেই বিদ্যালয়টি মানসম্মত প্রাথমিক শিক্ষা বিস্তারে অগ্রণী ভূমিকা পালন করে আসছে।</p>
+        </div>
+        <div id="mission">
+          <h5 class="fw-bold text-success">লক্ষ্য ও উদ্দেশ্য</h5>
+          <p class="mb-0">শিশুদের সুপ্ত প্রতিভা বিকাশ, নৈতিক ও মানবিক মূল্যবোধ গঠন এবং আধুনিক বিজ্ঞানমনস্ক শিক্ষার মাধ্যমে তাদের ভবিষ্যৎ সুনাগরিক হিসেবে গড়ে তোলাই আমাদের মূল লক্ষ্য।</p>
+        </div>
+        <div id="facility">
+          <h5 class="fw-bold text-success">অবকাঠামো ও সুবিধা</h5>
+          <ul class="mb-0">
+            <li>সুসজ্জিত ও আলোকিত শ্রেণিকক্ষ (প্লে থেকে পঞ্চম শ্রেণি)</li>
+            <li>অভিজ্ঞ ও যত্নশীল শিক্ষকমণ্ডলী</li>
+            <li>নিয়মিত সাপ্তাহিক ও মাসিক মূল্যায়ন পরীক্ষা</li>
+            <li>খেলাধুলা ও সাংস্কৃতিক চর্চার সুব্যবস্থা</li>
+          </ul>
+        </div>
+      </div>
+
+    {% elif page_key == 'academic' %}
+      <h5 class="fw-bold text-success mb-3">পাঠ্যক্রম ও শ্রেণি (প্লে - পঞ্চম)</h5>
+      <p>জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB) কর্তৃক নির্ধারিত পাঠ্যবই ও সিলেবাস অনুযায়ী পাঠদান করা হয়।</p>
+      <div class="table-responsive" id="books">
+        <table class="table table-bordered table-sm align-middle">
+          <thead class="table-success"><tr><th>শ্রেণি</th><th>প্রধান বিষয়সমূহ</th></tr></thead>
+          <tbody>
+            <tr><td class="fw-bold">প্লে ও নার্সারি</td><td>বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান ও চিত্রাঙ্কন</td></tr>
+            <tr><td class="fw-bold">প্রথম ও দ্বিতীয় শ্রেণি</td><td>আমার বাংলা বই, English for Today, প্রাথমিক গণিত</td></tr>
+            <tr><td class="fw-bold">তৃতীয় - পঞ্চম শ্রেণি</td><td>বাংলা, ইংরেজি, প্রাথমিক গণিত, প্রাথমিক বিজ্ঞান, বাংলাদেশ ও বিশ্বপরিচয়, ধর্ম ও নৈতিক শিক্ষা</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    {% elif page_key == 'routine' or page_key == 'exam-routine' %}
+      <h5 class="fw-bold text-success mb-3">{{ page_title }}</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm text-center align-middle">
+          <thead class="table-success">
+            <tr><th>সময়</th><th>শ্রেণি ১</th><th>শ্রেণি ২</th><th>শ্রেণি ৩</th><th>শ্রেণি ৪</th><th>শ্রেণি ৫</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="fw-bold">৯:০০ - ৯:৪০</td><td>বাংলা</td><td>ইংরেজি</td><td>গণিত</td><td>বাংলা</td><td>ইংরেজি</td></tr>
+            <tr><td class="fw-bold">৯:৪০ - ১০:২০</td><td>গণিত</td><td>বাংলা</td><td>ইংরেজি</td><td>গণিত</td><td>বিজ্ঞান</td></tr>
+            <tr><td class="fw-bold">১০:২০ - ১১:০০</td><td>ইংরেজি</td><td>গণিত</td><td>বাংলা</td><td>বিজ্ঞান</td><td>গণিত</td></tr>
+            <tr><td class="fw-bold">১১:০০ - ১১:৩০</td><td colspan="5" class="bg-warning bg-opacity-25 fw-bold">টিফিন বিরতি</td></tr>
+            <tr><td class="fw-bold">১১:৩০ - ১২:১০</td><td>ধর্ম</td><td>সাধারণ জ্ঞান</td><td>বিজ্ঞান</td><td>সমাজ</td><td>বাংলা</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    {% elif page_key == 'students' or page_key == 'slist' %}
+      <h5 class="fw-bold text-success mb-3">শিক্ষার্থী তালিকা (Class 1–5)</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead class="table-success"><tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>অভিভাবক</th><th>মোবাইল</th></tr></thead>
+          <tbody>
+            {% for st in students %}
+              <tr><td>{{ st.roll_number }}</td><td class="fw-semibold">{{ st.name }}</td><td>{{ st.class_name }}</td><td>{{ st.guardian_name }}</td><td>{{ st.guardian_phone }}</td></tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-center text-muted">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    {% elif page_key == 'news' %}
+      <div class="row g-3">
+        {% for ev in events %}
+          <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+              <span class="badge bg-warning text-dark mb-2">{{ ev.get_kind_display }}</span>
+              <h5 class="fw-bold text-success">{{ ev.title }}</h5>
+              <div class="small text-muted mb-2"><i class="bi bi-calendar3 me-1"></i>{{ ev.event_date|date:"d M Y" }} {% if ev.location %}&bull; <i class="bi bi-geo-alt me-1"></i>{{ ev.location }}{% endif %}</div>
+              <p class="small mb-0">{{ ev.summary }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% elif page_key == 'download' %}
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead class="table-success">
+            <tr><th>শিরোনাম</th><th>ধরন</th><th>তারিখ</th><th>ডাউনলোড</th></tr>
+          </thead>
+          <tbody>
+            {% for d in downloads %}
+              <tr>
+                <td class="fw-semibold">{{ d.title }}</td>
+                <td>{{ d.category }}</td>
+                <td>{{ d.published_date|date:"d M Y" }}</td>
+                <td><a href="#" class="btn btn-sm btn-success" onclick="alert('ডাউনলোড ফাইল শীঘ্রই যুক্ত করা হবে।');return false;"><i class="bi bi-download me-1"></i>ডাউনলোড</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    {% elif page_key == 'gallery' %}
+      <div class="row g-3">
+        {% for g in gallery_items %}
+          <div class="col-md-4">
+            <div class="border rounded overflow-hidden h-100 bg-light">
+              {% if g.image_url %}
+                <img src="{{ g.image_url }}" alt="{{ g.title }}" class="w-100" style="height:200px;object-fit:cover;">
+              {% else %}
+                <div class="py-5 text-center text-success" style="font-size:42px;"><i class="bi bi-image"></i></div>
+              {% endif %}
+              <div class="p-3 text-center">
+                <h6 class="fw-bold mb-1">{{ g.title }}</h6>
+                <p class="small text-muted mb-0">{{ g.caption }}</p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% elif page_key == 'admission' or page_key == 'public_admission' %}
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <h5 class="fw-bold text-success mb-3">ভর্তি সংক্রান্ত তথ্য (২০২৬)</h5>
+          <ul class="list-group list-group-flush small mb-3">
+            <li class="list-group-item"><strong>শ্রেণি সমূহ:</strong> প্লে, নার্সারি, প্রথম - পঞ্চম শ্রেণি</li>
+            <li class="list-group-item"><strong>আবেদন শুরু:</strong> ১ ডিসেম্বর ২০২৬</li>
+            <li class="list-group-item"><strong>প্রয়োজনীয় কাগজপত্র:</strong> জন্ম নিবন্ধন সনদ, ২ কপি পাসপোর্ট সাইজ ছবি, অভিভাবকের এনআইডি কপি।</li>
+            <li class="list-group-item"><strong>যোগাযোগ:</strong> 01964-460332, 01737-288309</li>
+          </ul>
+        </div>
+        <div class="col-lg-7" id="apply">
+          <h5 class="fw-bold text-success mb-3">অনলাইন ভর্তি আবেদন ফর্ম</h5>
+          <form method="post" action="/public/?view=admission" class="row g-3">
+            {% csrf_token %}
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">শিক্ষার্থীর নাম *</label>
+              <input type="text" name="student_name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">আবেদনকৃত শ্রেণি *</label>
+              <select name="class_applying" class="form-select" required>
+                <option value="প্লে">প্লে</option>
+                <option value="নার্সারি">নার্সারি</option>
+                <option value="প্রথম">প্রথম শ্রেণি</option>
+                <option value="দ্বিতীয়">দ্বিতীয় শ্রেণি</option>
+                <option value="তৃতীয়">তৃতীয় শ্রেণি</option>
+                <option value="চতুর্থ">চতুর্থ শ্রেণি</option>
+                <option value="পঞ্চম">পঞ্চম শ্রেণি</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">পিতার নাম *</label>
+              <input type="text" name="father_name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">মাতার নাম</label>
+              <input type="text" name="mother_name" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">মোবাইল নম্বর *</label>
+              <input type="text" name="phone" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">ঠিকানা</label>
+              <input type="text" name="address" class="form-control">
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-success fw-bold"><i class="bi bi-send me-1"></i>আবেদন জমা দিন</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    {% elif page_key == 'contact' %}
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <h5 class="fw-bold text-success mb-3">যোগাযোগের ঠিকানা</h5>
+          <p class="mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i>সস্তার বাজার, মহেশপুর, ঝিনাইদহ</p>
+          <p class="mb-2"><i class="bi bi-telephone-fill text-success me-2"></i>01964-460332, 01737-288309</p>
+          <p class="mb-2"><i class="bi bi-envelope-fill text-success me-2"></i>mdharun031985@gmail.com</p>
+        </div>
+        <div class="col-lg-7" id="feedback">
+          <h5 class="fw-bold text-success mb-3">মতামত ও জিজ্ঞাসা</h5>
+          <form method="post" action="/page/?p=contact" class="row g-3">
+            {% csrf_token %}
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">আপনার নাম *</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">মোবাইল নম্বর</label>
+              <input type="text" name="phone" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">বিষয় *</label>
+              <input type="text" name="subject" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">বার্তা *</label>
+              <textarea name="message" rows="3" class="form-control" required></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-success fw-bold"><i class="bi bi-send me-1"></i>বার্তা পাঠান</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    {% elif page_key == 'login' %}
+      <div class="row justify-content-center">
+        <div class="col-md-5">
+          <h5 class="fw-bold text-success mb-3 text-center">পোর্টাল লগইন</h5>
+          <form method="post" action="/login/" class="d-grid gap-3">
+            {% csrf_token %}
+            <div>
+              <label class="form-label small fw-bold">ইউজারনেম</label>
+              <input type="text" name="username" class="form-control" required>
+            </div>
+            <div>
+              <label class="form-label small fw-bold">পাসওয়ার্ড</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-success fw-bold">লগইন করুন</button>
+          </form>
+        </div>
+      </div>
+
+    {% elif page_key == 'search' %}
+      <h6 class="mb-3">অনুসন্ধানের ফলাফল: <strong>"{{ query }}"</strong></h6>
+      {% if search_notices %}
+        <div class="list-group mb-3">
+          {% for n in search_notices %}
+            <a href="/page/?p=notice" class="list-group-item list-group-item-action">
+              <div class="fw-bold text-success">{{ n.title }}</div>
+              <small class="text-muted">{{ n.published_date|date:"d M Y" }}</small>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted">কোনো ফলাফল পাওয়া যায়নি।</p>
+      {% endif %}
+
+    {% else %}
+      <div class="py-2">
+        <h5 class="fw-bold text-success mb-3">{{ page_title }}</h5>
+        <p>{{ page_description }}</p>
+        <div class="alert alert-success bg-opacity-10 border-success small mb-0">
+          <i class="bi bi-info-circle me-1"></i>বিস্তারিত তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করুন: <strong>01964-460332, 01737-288309</strong>
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

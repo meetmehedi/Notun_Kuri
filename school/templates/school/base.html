@@ -1,0 +1,251 @@
+{% load static %}<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়{% endblock %}</title>
+<meta name="description" content="নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়, সস্তার বাজার, মহেশপুর, ঝিনাইদহ। নোটিশ, ফলাফল, ভর্তি, শিক্ষক-কর্মচারী, গ্যালারি ও যোগাযোগ।">
+<link rel="icon" href="{% static 'school/assets/logo-round.png' %}">
+<meta name="theme-color" content="#0e7a35">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e7a35;--navy-2:#308d51;--navy2:#308d51;
+  --gold:#f7a51c;--gold-soft:#fdedd2;--gold-dark:#d99119;
+  --ink:#1d2140;--soft:#f5f6fb;--line:#e8e9f3;
+  --paper:#e6e9f4;--panel-line:#bfd5d2;
+}
+body{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:#fff;top:0!important}
+a{color:var(--navy2)}
+.tb{background:var(--navy);color:#dcd8ff;font-size:13.5px}
+.tb a,.tb button{color:#fff;text-decoration:none}
+.tb a:hover{color:var(--gold)}
+.tb .tb-gd{background:#16a34a;color:#fff;border-radius:20px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.tb .tb-gd:hover{background:#15803d;color:#fff}
+.brandrow{background:#fff;padding:12px 0;border-bottom:1px solid var(--line)}
+.brandrow .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--navy)}
+.brandrow .brand img{width:96px;height:96px;flex:none;object-fit:contain}
+.brandrow .brand b{font-size:clamp(22px,3.4vw,38px);line-height:1.15;display:block;font-weight:700}
+.brandrow .brand .en{font-family:'Times New Roman',serif;font-weight:700;color:#4a4f72;font-size:clamp(12px,1.5vw,17px);letter-spacing:1.2px}
+.brandrow .brand small{color:#33395c;font-size:13.5px;display:block}
+@media (max-width:575.98px){.brandrow .brand img{width:60px;height:60px}}
+.adm-badge{background:#dc2626;color:#fff;border-radius:999px;padding:5px 15px;font-weight:700;text-decoration:none;display:inline-block;animation:admPulse 1.6s infinite}
+@keyframes admPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}
+.mn{background:var(--navy2);position:sticky;top:0;z-index:1000;box-shadow:0 3px 12px rgba(20,16,70,.18)}
+.mn .navbar{padding:0}
+.mn .nav-link{color:#fff!important;font-weight:500;padding:.62rem .68rem!important;font-size:15.5px;white-space:nowrap}
+.mn .nav-link:hover,.mn .nav-link.active,.mn .show>.nav-link{background:rgba(255,255,255,.14);box-shadow:inset 0 -3px 0 var(--gold)}
+.mn .dropdown-menu{border:0;border-top:3px solid var(--gold);border-radius:0 0 10px 10px;box-shadow:0 14px 30px rgba(20,16,70,.18);padding:6px 0;min-width:230px}
+.mn .dropdown-item{padding:.45rem 1rem}
+.mn .dropdown-item:hover{background:var(--soft);color:var(--navy2)}
+.mn .navbar-toggler{border-color:rgba(255,255,255,.5);margin:6px 0}
+.mn .navbar-toggler-icon{filter:invert(1)}
+.mn .srch{max-width:200px}
+@media (min-width:1200px){.mn .dropdown:hover>.dropdown-menu{display:block;margin-top:0}}
+.ticker{background:#fff8dc;border-bottom:1px solid #f1e3a8;font-size:15px;overflow:hidden}
+.ticker .lbl{background:#dc2626;color:#fff;font-weight:700;padding:7px 14px;white-space:nowrap;flex:none;position:relative;z-index:2}
+.ticker .win{overflow:hidden;white-space:nowrap;flex:1;min-width:0}
+.ticker .track{display:inline-block;padding-left:100%;animation:tkScroll 28s linear infinite}
+.ticker .track:hover{animation-play-state:paused}
+@keyframes tkScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.card-school{border:1px solid var(--panel-line);border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(14,122,53,.06);background:#fff}
+.card-school .card-hd{background:var(--navy);color:#fff;padding:10px 16px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:space-between}
+.hero-banner{background:linear-gradient(135deg,#0e7a35 0%,#1f6f63 60%,#308d51 100%);color:#fff;border-radius:12px;padding:32px 28px;position:relative;overflow:hidden}
+.hero-banner .badge-gold{background:var(--gold);color:#1b1b1b;font-weight:700;padding:5px 12px;border-radius:20px;font-size:13px}
+.quick-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);font-weight:600;transition:.15s}
+.quick-btn:hover{background:var(--gold-soft);border-color:var(--gold);color:var(--navy)}
+.quick-btn i{font-size:20px;color:var(--navy)}
+.ft{background:#0b5a27;color:#e5f3ea;font-size:14px}
+.ft a{color:#fdedd2;text-decoration:none}
+.ft a:hover{color:#fff;text-decoration:underline}
+.ft-bot{background:#07421c;color:#bfe0cb;font-size:13px}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="tb py-1">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <span><i class="bi bi-telephone-fill me-1"></i> 01964-460332, 01737-288309</span>
+      <span class="d-none d-sm-inline"><i class="bi bi-envelope-fill me-1"></i> mdharun031985@gmail.com</span>
+      <span class="d-none d-md-inline"><i class="bi bi-geo-alt-fill me-1"></i> সস্তার বাজার, মহেশপুর, ঝিনাইদহ</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a href="/public/?view=admission" class="tb-gd"><i class="bi bi-mortarboard-fill me-1"></i>অনলাইন ভর্তি</a>
+      <a href="/portal/" class="px-2"><i class="bi bi-person-badge me-1"></i>পোর্টাল</a>
+      <a href="/login/" class="px-2"><i class="bi bi-box-arrow-in-right me-1"></i>লগইন</a>
+    </div>
+  </div>
+</div>
+
+<!-- Brand Row -->
+<div class="brandrow">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <a href="/" class="brand">
+      <img src="{% static 'school/assets/logo-round.png' %}" alt="Notun Kuri Logo">
+      <span>
+        <b>নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়</b>
+        <span class="en">NOTUN KURI MODEL NON-GOVERNMENT PRIMARY SCHOOL</span>
+        <small>সস্তার বাজার, মহেশপুর, ঝিনাইদহ &bull; স্থাপিত: ২০১৮</small>
+      </span>
+    </a>
+    <div class="d-none d-lg-block text-end">
+      <a href="/page/?p=admission#apply" class="adm-badge"><i class="bi bi-pencil-square me-1"></i>ভর্তি চলছে ২০২৬</a>
+    </div>
+  </div>
+</div>
+
+<!-- Main Navbar -->
+<div class="mn">
+  <div class="container">
+    <nav class="navbar navbar-expand-xl">
+      <a class="navbar-brand text-white fw-bold d-xl-none py-2" href="/">মেনু</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0">
+          <li class="nav-item"><a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="/"><i class="bi bi-house-door me-1"></i>প্রচ্ছদ</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if active_page == 'about' %}active{% endif %}" href="/page/?p=about" data-bs-toggle="dropdown">পরিচিতি</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/page/?p=about#history">বিদ্যালয়ের ইতিহাস</a></li>
+              <li><a class="dropdown-item" href="/page/?p=about#mission">লক্ষ্য ও উদ্দেশ্য</a></li>
+              <li><a class="dropdown-item" href="/page/?p=about#committee">পরিচালনা পর্ষদ</a></li>
+              <li><a class="dropdown-item" href="/page/?p=about#facility">অবকাঠামো ও সুবিধা</a></li>
+              <li><a class="dropdown-item" href="/page/?p=about#donors">দাতা ও শুভানুধ্যায়ী</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if active_page == 'academic' or active_page == 'routine' or active_page == 'exam-routine' %}active{% endif %}" href="/page/?p=academic" data-bs-toggle="dropdown">একাডেমিক</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/page/?p=academic">পাঠ্যক্রম ও শ্রেণি</a></li>
+              <li><a class="dropdown-item" href="/page/?p=academic#books">পাঠ্যবই তালিকা</a></li>
+              <li><a class="dropdown-item" href="/page/?p=routine">ক্লাস রুটিন</a></li>
+              <li><a class="dropdown-item" href="/page/?p=exam-routine">পরীক্ষার রুটিন</a></li>
+              <li><a class="dropdown-item" href="/page/?p=calendar">একাডেমিক ক্যালেন্ডার</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link {% if active_page == 'staff' %}active{% endif %}" href="/page/?p=staff">শিক্ষক ও কর্মচারী</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if active_page == 'students' or active_page == 'slist' %}active{% endif %}" href="/page/?p=students" data-bs-toggle="dropdown">শিক্ষার্থী</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/page/?p=students">শিক্ষার্থী তথ্য</a></li>
+              <li><a class="dropdown-item" href="/page/?p=slist">শিক্ষার্থী তালিকা</a></li>
+              <li><a class="dropdown-item" href="/page/?p=students#parent">অভিভাবক কর্নার</a></li>
+              <li><a class="dropdown-item" href="/page/?p=achieve">কৃতিত্ব ও অর্জন</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link {% if active_page == 'admission' %}active{% endif %}" href="/page/?p=admission">ভর্তি তথ্য</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_page == 'notice' %}active{% endif %}" href="/page/?p=notice">নোটিশ</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_page == 'news' %}active{% endif %}" href="/page/?p=news">সংবাদ ও অনুষ্ঠান</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_page == 'gallery' %}active{% endif %}" href="/page/?p=gallery">গ্যালারি</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_page == 'download' %}active{% endif %}" href="/page/?p=download">ডাউনলোড</a></li>
+          <li class="nav-item"><a class="nav-link {% if active_page == 'contact' %}active{% endif %}" href="/page/?p=contact">যোগাযোগ</a></li>
+        </ul>
+        <form class="d-flex srch my-2 my-xl-0" action="/page/" method="get">
+          <input type="hidden" name="p" value="search">
+          <div class="input-group input-group-sm">
+            <input class="form-control" type="search" name="q" placeholder="খুঁজুন..." value="{{ request.GET.q|default:'' }}">
+            <button class="btn btn-warning fw-bold" type="submit"><i class="bi bi-search"></i></button>
+          </div>
+        </form>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- Breaking News Ticker -->
+<div class="ticker">
+  <div class="container d-flex align-items-center p-0">
+    <div class="lbl"><i class="bi bi-megaphone-fill me-1"></i>সর্বশেষ নোটিশ</div>
+    <div class="win py-1 px-2">
+      <div class="track">
+        {% for n in ticker_notices %}
+          <a href="/page/?p=notice" class="text-decoration-none text-dark fw-semibold me-4">
+            <i class="bi bi-dot text-danger"></i>{{ n.title }} ({{ n.published_date|date:"d M Y" }})
+          </a>
+        {% empty %}
+          <span class="text-dark fw-semibold">নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়ে স্বাগতম!</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main class="py-4">
+  <div class="container">
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags|default:'success' }} alert-dismissible fade show" role="alert">
+          {{ msg }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="ft pt-5 pb-4 mt-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <img src="{% static 'school/assets/logo-round.png' %}" alt="Logo" style="width:60px;height:60px;object-fit:contain;background:#fff;border-radius:50%;padding:3px">
+          <div>
+            <h5 class="mb-0 text-white fw-bold">নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়</h5>
+            <small class="text-warning">সস্তার বাজার, মহেশপুর, ঝিনাইদহ</small>
+          </div>
+        </div>
+        <p class="small mb-2">আধুনিক ও নৈতিক শিক্ষার সমন্বয়ে শিশুদের সুপ্ত প্রতিভা বিকাশে প্রতিশ্রুতিবদ্ধ একটি আদর্শ প্রাথমিক বিদ্যাপীঠ।</p>
+        <p class="small mb-0"><i class="bi bi-telephone me-1"></i> 01964-460332, 01737-288309</p>
+        <p class="small mb-0"><i class="bi bi-envelope me-1"></i> mdharun031985@gmail.com</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-warning fw-bold mb-3">গুরুত্বপূর্ণ লিংক</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="/page/?p=about">বিদ্যালয় পরিচিতি</a></li>
+          <li><a href="/page/?p=staff">শিক্ষক ও কর্মচারী</a></li>
+          <li><a href="/page/?p=notice">নোটিশ বোর্ড</a></li>
+          <li><a href="/page/?p=routine">ক্লাস রুটিন</a></li>
+          <li><a href="/page/?p=download">ডাউনলোড</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="text-warning fw-bold mb-3">ভর্তি ও ফলাফল</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="/page/?p=admission">ভর্তি তথ্য</a></li>
+          <li><a href="/public/?view=admission">অনলাইন ভর্তি আবেদন</a></li>
+          <li><a href="/public/?view=merit">মেধা তালিকা</a></li>
+          <li><a href="/public/?view=summary">ফলাফল সারসংক্ষেপ</a></li>
+          <li><a href="/portal/?as=parent">অভিভাবক পোর্টাল</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="text-warning fw-bold mb-3">দ্রুত যোগাযোগ</h6>
+        <p class="small mb-2">অফিস সময়: সকাল ৮:৩০ - দুপুর ২:০০ (শনি - বৃহস্পতি)</p>
+        <a href="/page/?p=contact#feedback" class="btn btn-warning btn-sm fw-bold"><i class="bi bi-chat-dots me-1"></i>মতামত পাঠান</a>
+        <a href="/admin/" class="btn btn-outline-light btn-sm ms-2"><i class="bi bi-shield-lock me-1"></i>অ্যাডমিন</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="ft-bot py-2">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center">
+    <span>&copy; ২০২৬ নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়। সর্বস্বত্ব সংরক্ষিত।</span>
+    <span>Developed by <strong>BRACE LABORATORY</strong></span>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

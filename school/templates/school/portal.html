@@ -1,0 +1,347 @@
+{% extends "school/base.html" %}
+{% block title %}বিদ্যালয় পোর্টাল - নতুন কুঁড়ি মডেল বে-সরকারি প্রাথমিক বিদ্যালয়{% endblock %}
+
+{% block content %}
+<!-- Role Switcher -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h4 class="fw-bold text-success mb-0"><i class="bi bi-grid-1x2-fill me-2"></i>বিদ্যালয় ব্যবস্থাপনা পোর্টাল (Class 1–5)</h4>
+    <small class="text-muted">আপনার ভূমিকা নির্বাচন করুন</small>
+  </div>
+  <div class="btn-group flex-wrap" role="group">
+    <a href="/portal/?as=head" class="btn {% if role == 'head' %}btn-success{% else %}btn-outline-success{% endif %} fw-semibold"><i class="bi bi-person-workspace me-1"></i>প্রধান শিক্ষক</a>
+    <a href="/portal/?as=teacher" class="btn {% if role == 'teacher' %}btn-success{% else %}btn-outline-success{% endif %} fw-semibold"><i class="bi bi-easel me-1"></i>শিক্ষক</a>
+    <a href="/portal/?as=student" class="btn {% if role == 'student' %}btn-success{% else %}btn-outline-success{% endif %} fw-semibold"><i class="bi bi-backpack me-1"></i>শিক্ষার্থী</a>
+    <a href="/portal/?as=parent" class="btn {% if role == 'parent' %}btn-success{% else %}btn-outline-success{% endif %} fw-semibold"><i class="bi bi-people me-1"></i>অভিভাবক</a>
+  </div>
+</div>
+
+{% if role == 'head' %}
+<!-- HEAD TEACHER DASHBOARD -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card-school p-3 text-center"><div class="fs-3 fw-bold text-success">{{ students.count }}</div><div class="small text-muted">মোট শিক্ষার্থী</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-school p-3 text-center"><div class="fs-3 fw-bold text-primary">{{ staff_list.count }}</div><div class="small text-muted">শিক্ষক ও কর্মচারী</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-school p-3 text-center"><div class="fs-3 fw-bold text-warning">{{ admissions.count }}</div><div class="small text-muted">ভর্তি আবেদন</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-school p-3 text-center"><div class="fs-3 fw-bold text-danger">{{ certificates.count }}</div><div class="small text-muted">ইস্যুকৃত সনদ</div></div></div>
+</div>
+
+<div class="row g-4">
+  <!-- Add/Remove Teacher -->
+  <div class="col-lg-6">
+    <div class="card-school h-100">
+      <div class="card-hd"><span><i class="bi bi-person-plus-fill me-2"></i>শিক্ষক ও কর্মচারী ব্যবস্থাপনা</span></div>
+      <div class="p-3">
+        <form method="post" class="row g-2 mb-3">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_staff">
+          <div class="col-md-6"><input type="text" name="name" class="form-control form-control-sm" placeholder="নাম *" required></div>
+          <div class="col-md-6"><input type="text" name="designation" class="form-control form-control-sm" placeholder="পদবি (যেমন: সহকারী শিক্ষক)" required></div>
+          <div class="col-md-4">
+            <select name="role_type" class="form-select form-select-sm">
+              <option value="teacher">সহকারী শিক্ষক</option>
+              <option value="head">প্রধান শিক্ষক</option>
+              <option value="staff">কর্মচারী</option>
+            </select>
+          </div>
+          <div class="col-md-4"><input type="text" name="subject" class="form-control form-control-sm" placeholder="বিষয়"></div>
+          <div class="col-md-4"><input type="text" name="phone" class="form-control form-control-sm" placeholder="মোবাইল"></div>
+          <div class="col-12"><button type="submit" class="btn btn-sm btn-success fw-bold"><i class="bi bi-plus-circle me-1"></i>যুক্ত করুন</button></div>
+        </form>
+        <div class="table-responsive" style="max-height:220px;overflow:auto">
+          <table class="table table-sm table-bordered mb-0 small">
+            <thead class="table-light"><tr><th>নাম</th><th>পদবি</th><th>অ্যাকশন</th></tr></thead>
+            <tbody>
+              {% for s in staff_list %}
+                <tr>
+                  <td>{{ s.name }}</td>
+                  <td>{{ s.designation }}</td>
+                  <td>
+                    <form method="post" class="d-inline">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="remove_staff">
+                      <input type="hidden" name="staff_id" value="{{ s.id }}">
+                      <button type="submit" class="btn btn-xs btn-outline-danger py-0 px-1" onclick="return confirm('অপসারণ করতে চান?')"><i class="bi bi-trash"></i></button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Issue Certificate -->
+  <div class="col-lg-6">
+    <div class="card-school h-100">
+      <div class="card-hd"><span><i class="bi bi-award-fill me-2"></i>সনদপত্র (Certificate) ইস্যু</span></div>
+      <div class="p-3">
+        <form method="post" class="row g-2 mb-3">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="issue_certificate">
+          <div class="col-md-6">
+            <select name="student_id" class="form-select form-select-sm" required>
+              {% for st in students %}
+                <option value="{{ st.id }}">{{ st.name }} ({{ st.class_name }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <select name="cert_type" class="form-select form-select-sm">
+              <option value="testimonial">প্রশংসাপত্র (Testimonial)</option>
+              <option value="transfer">ছাড়পত্র (TC)</option>
+              <option value="character">চারিত্রিক সনদ</option>
+              <option value="merit">মেধা সনদ</option>
+            </select>
+          </div>
+          <div class="col-12"><input type="text" name="remarks" class="form-control form-control-sm" placeholder="মন্তব্য (ঐচ্ছিক)"></div>
+          <div class="col-12"><button type="submit" class="btn btn-sm btn-warning fw-bold"><i class="bi bi-patch-check me-1"></i>সনদ ইস্যু করুন</button></div>
+        </form>
+        <div class="list-group list-group-flush small">
+          {% for c in certificates|slice:":5" %}
+            <div class="list-group-item px-0 d-flex justify-content-between">
+              <span><strong>{{ c.student.name }}</strong> - {{ c.get_cert_type_display }}</span>
+              <span class="badge bg-success">{{ c.certificate_no }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admission Approvals & Notice -->
+  <div class="col-lg-6">
+    <div class="card-school">
+      <div class="card-hd"><span><i class="bi bi-file-earmark-check me-2"></i>ভর্তি আবেদন অনুমোদন</span></div>
+      <div class="p-3">
+        {% for a in admissions %}
+          <div class="d-flex justify-content-between align-items-center border-bottom py-2 small">
+            <div><strong>{{ a.student_name }}</strong> ({{ a.class_applying }}) &bull; {{ a.phone }}</div>
+            {% if a.status == 'pending' %}
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="approve_admission">
+                <input type="hidden" name="app_id" value="{{ a.id }}">
+                <button type="submit" class="btn btn-sm btn-success py-0">অনুমোদন</button>
+              </form>
+            {% else %}
+              <span class="badge bg-secondary">{{ a.get_status_display }}</span>
+            {% endif %}
+          </div>
+        {% empty %}
+          <p class="text-muted small mb-0">কোনো ভর্তি আবেদন নেই।</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-school">
+      <div class="card-hd"><span><i class="bi bi-megaphone me-2"></i>নতুন নোটিশ প্রকাশ</span></div>
+      <div class="p-3">
+        <form method="post" class="row g-2">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_notice">
+          <div class="col-md-8"><input type="text" name="title" class="form-control form-control-sm" placeholder="নোটিশের শিরোনাম *" required></div>
+          <div class="col-md-4">
+            <select name="category" class="form-select form-select-sm">
+              <option value="general">সাধারণ</option>
+              <option value="admission">ভর্তি</option>
+              <option value="exam">পরীক্ষা</option>
+              <option value="holiday">ছুটি</option>
+              <option value="result">ফলাফল</option>
+            </select>
+          </div>
+          <div class="col-12"><textarea name="body" rows="2" class="form-control form-control-sm" placeholder="বিস্তারিত..."></textarea></div>
+          <div class="col-12"><button type="submit" class="btn btn-sm btn-success fw-bold">প্রকাশ করুন</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% elif role == 'teacher' %}
+<!-- TEACHER DASHBOARD -->
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card-school">
+      <div class="card-hd"><span><i class="bi bi-check2-square me-2"></i>দৈনিক হাজিরা (Attendance)</span></div>
+      <div class="p-3">
+        <form method="post" class="row g-2 mb-3">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="mark_attendance">
+          <div class="col-7">
+            <select name="student_id" class="form-select form-select-sm">
+              {% for st in students %}<option value="{{ st.id }}">{{ st.name }} ({{ st.class_name }})</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-5">
+            <select name="status" class="form-select form-select-sm">
+              <option value="present">উপস্থিত</option>
+              <option value="absent">অনুপস্থিত</option>
+              <option value="late">বিলম্বে</option>
+            </select>
+          </div>
+          <div class="col-12"><button type="submit" class="btn btn-sm btn-success fw-bold w-100">হাজিরা সংরক্ষণ করুন</button></div>
+        </form>
+        <div class="small" style="max-height:200px;overflow:auto">
+          {% for att in attendances|slice:":8" %}
+            <div class="d-flex justify-content-between border-bottom py-1">
+              <span>{{ att.student.name }}</span>
+              <span class="badge {% if att.status == 'present' %}bg-success{% elif att.status == 'absent' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ att.get_status_display }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card-school mb-4">
+      <div class="card-hd"><span><i class="bi bi-journal-plus me-2"></i>নতুন অ্যাসাইনমেন্ট / বাড়ির কাজ</span></div>
+      <div class="p-3">
+        <form method="post" class="row g-2">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="create_assignment">
+          <div class="col-md-6"><input type="text" name="title" class="form-control form-control-sm" placeholder="অ্যাসাইনমেন্ট শিরোনাম *" required></div>
+          <div class="col-md-3">
+            <select name="class_name" class="form-select form-select-sm">
+              <option value="প্রথম">প্রথম শ্রেণি</option>
+              <option value="দ্বিতীয়">দ্বিতীয় শ্রেণি</option>
+              <option value="তৃতীয়">তৃতীয় শ্রেণি</option>
+              <option value="চতুর্থ">চতুর্থ শ্রেণি</option>
+              <option value="পঞ্চম">পঞ্চম শ্রেণি</option>
+            </select>
+          </div>
+          <div class="col-md-3"><input type="text" name="subject" class="form-control form-control-sm" placeholder="বিষয় *" required></div>
+          <div class="col-md-8"><input type="text" name="description" class="form-control form-control-sm" placeholder="নির্দেশনা"></div>
+          <div class="col-md-4"><input type="date" name="due_date" class="form-control form-control-sm" required></div>
+          <div class="col-12"><button type="submit" class="btn btn-sm btn-success fw-bold">অ্যাসাইনমেন্ট দিন</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card-school">
+      <div class="card-hd"><span><i class="bi bi-bar-chart-line me-2"></i>পরীক্ষার নম্বর এন্ট্রি</span></div>
+      <div class="p-3">
+        <form method="post" class="row g-2">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_result">
+          <div class="col-md-5">
+            <select name="student_id" class="form-select form-select-sm">
+              {% for st in students %}<option value="{{ st.id }}">{{ st.name }} ({{ st.class_name }})</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4"><input type="text" name="subject" class="form-control form-control-sm" placeholder="বিষয় *" required></div>
+          <div class="col-md-3"><input type="number" name="marks_obtained" min="0" max="100" class="form-control form-control-sm" placeholder="নম্বর *" required></div>
+          <div class="col-12"><button type="submit" class="btn btn-sm btn-warning fw-bold">নম্বর যুক্ত করুন</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% elif role == 'student' %}
+<!-- STUDENT DASHBOARD (CLASS 1-5) -->
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card-school mb-4">
+      <div class="card-hd"><span><i class="bi bi-journal-text me-2"></i>অ্যাসাইনমেন্ট ও বাড়ির কাজ জমা</span></div>
+      <div class="p-3">
+        {% for a in assignments %}
+          <div class="border rounded p-2 mb-2 bg-light small">
+            <div class="d-flex justify-content-between">
+              <strong class="text-success">{{ a.title }}</strong>
+              <span class="badge bg-warning text-dark">{{ a.class_name }} &bull; {{ a.subject }}</span>
+            </div>
+            <p class="mb-1 text-muted">{{ a.description }}</p>
+            <small class="text-danger">শেষ তারিখ: {{ a.due_date|date:"d M Y" }}</small>
+          </div>
+        {% endfor %}
+        <hr>
+        <h6 class="fw-bold small">অ্যাসাইনমেন্ট জমা দিন:</h6>
+        <form method="post" class="row g-2">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="submit_assignment">
+          <div class="col-md-6">
+            <select name="assignment_id" class="form-select form-select-sm">
+              {% for a in assignments %}<option value="{{ a.id }}">{{ a.title }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <select name="student_id" class="form-select form-select-sm">
+              {% for st in students %}<option value="{{ st.id }}">{{ st.name }} ({{ st.class_name }})</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-12"><textarea name="submission_text" rows="2" class="form-control form-control-sm" placeholder="আপনার উত্তর বা কাজের বিবরণ লিখুন..." required></textarea></div>
+          <div class="col-12"><button type="submit" class="btn btn-sm btn-success fw-bold">জমা দিন</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-school mb-4">
+      <div class="card-hd"><span><i class="bi bi-trophy me-2"></i>আমার পরীক্ষার ফলাফল</span></div>
+      <div class="p-3 table-responsive">
+        <table class="table table-sm table-bordered mb-0 small">
+          <thead class="table-success"><tr><th>শিক্ষার্থী</th><th>বিষয়</th><th>নম্বর</th><th>গ্রেড</th></tr></thead>
+          <tbody>
+            {% for r in results|slice:":10" %}
+              <tr><td>{{ r.student.name }}</td><td>{{ r.subject }}</td><td>{{ r.marks_obtained }}/{{ r.total_marks }}</td><td><span class="badge bg-success">{{ r.grade }}</span></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-school">
+      <div class="card-hd"><span><i class="bi bi-award me-2"></i>আমার সনদপত্র (Certificates)</span></div>
+      <div class="p-3 small">
+        {% for c in certificates %}
+          <div class="d-flex justify-content-between border-bottom py-1">
+            <span>{{ c.student.name }} - {{ c.get_cert_type_display }}</span>
+            <span class="badge bg-primary">{{ c.certificate_no }}</span>
+          </div>
+        {% empty %}
+          <p class="text-muted mb-0">কোনো সনদপত্র নেই।</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% else %}
+<!-- GUARDIAN / PARENT DASHBOARD -->
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card-school">
+      <div class="card-hd"><span><i class="bi bi-calendar-check me-2"></i>সন্তানের উপস্থিতি ও ফলাফল</span></div>
+      <div class="p-3 small">
+        <h6 class="fw-bold text-success">সাম্প্রতিক উপস্থিতি</h6>
+        {% for att in attendances|slice:":6" %}
+          <div class="d-flex justify-content-between border-bottom py-1">
+            <span>{{ att.student.name }} ({{ att.student.class_name }}) - {{ att.date|date:"d M" }}</span>
+            <span class="badge {% if att.status == 'present' %}bg-success{% else %}bg-danger{% endif %}">{{ att.get_status_display }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-school">
+      <div class="card-hd"><span><i class="bi bi-cash-coin me-2"></i>বেতন ও ফি স্ট্যাটাস</span></div>
+      <div class="p-3 small">
+        {% for f in fees|slice:":8" %}
+          <div class="d-flex justify-content-between border-bottom py-1">
+            <span>{{ f.student.name }} - {{ f.month }} ({{ f.amount }} টাকা)</span>
+            <span class="badge {% if f.status == 'paid' %}bg-success{% else %}bg-danger{% endif %}">{{ f.get_status_display }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
